@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /products/{fileName} {
+      allow read: if true;
+      // Temporário para teste. Para loja real, troque por login admin.
+      allow write: if request.time < timestamp.date(2026, 12, 31)
+                   && request.resource.size < 10 * 1024 * 1024;
+    }
+  }
+}

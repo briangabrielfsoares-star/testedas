@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow read: if true;
+      // Temporário para teste. Para loja real, troque por login admin.
+      allow create, update, delete: if request.time < timestamp.date(2026, 12, 31);
+    }
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if request.time < timestamp.date(2026, 12, 31);
+    }
+  }
+}
